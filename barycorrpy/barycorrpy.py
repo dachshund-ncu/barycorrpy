@@ -167,7 +167,7 @@ def get_BC_vel(JDUTC,
          JDUTC = Time(JDUTC, format='jd', scale='utc')
 
     if JDUTC.isscalar:
-        JDUTC = Time([JDUTC])
+        JDUTC = JDUTC.reshape(1)
     else:
        if np.size(zmeas)>1 and np.size(zmeas)!=len(JDUTC.flatten()):
           error+= [['Error: Size mismatch. JDUTC is a vector, zmeas must also be a vector of same length corresponding to those dates']]

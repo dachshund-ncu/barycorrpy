@@ -77,7 +77,7 @@ def gcrs_posvel_from_itrf(loc, toas,tts):
         ttoas = toas['mjd']
     else:
         if toas.isscalar:
-            ttoas = Time([toas])
+            ttoas = toas.reshape(1)
         else:
             ttoas = toas
         N = len(ttoas)
